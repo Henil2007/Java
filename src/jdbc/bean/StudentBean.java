@@ -2,6 +2,7 @@ package jdbc.bean;
 
 public class StudentBean {
 
+    private int ron;
     private String name;
     private int std;
     private int marks;
@@ -10,6 +11,21 @@ public class StudentBean {
         this.name = name;
         this.std = std;
         this.marks = marks;
+    }
+
+    public StudentBean(int ron, String name, int std, int marks) {
+        this.ron = ron;
+        this.name = name;
+        this.std = std;
+        this.marks = marks;
+    }
+
+    public int getRon() {
+        return ron;
+    }
+
+    public void setRon(int ron) {
+        this.ron = ron;
     }
 
     public String getName() {
