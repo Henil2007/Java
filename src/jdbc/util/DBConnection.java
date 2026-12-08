@@ -11,9 +11,22 @@ public class DBConnection {
     private static final String USERNAME = "root";
     private static final String PASSWORD = "root";
 
+    private static Connection conn = null;
+
+    private DBConnection() {
+
+    }
+
+    public static Connection getDBInstance() {
+        if (conn == null) {
+            conn = getConnection();
+        }
+        return conn;
+    }
+
     // 2. Create getConnection method
 
-    public static Connection getConnection() {
+    private static Connection getConnection() {
         Connection conn = null;
 
         try {
