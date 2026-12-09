@@ -13,7 +13,7 @@ public class StudentDaoPrepare {
     public int insertStudent(StudentBean sbean) {
         String isnertQuery = "insert into student (name,std,marks) values (?,?,?)";
 
-        Connection conn = DBConnection.getConnection();
+        Connection conn = DBConnection.getDBInstance();
         PreparedStatement pstmt = null;
         int rowsAffected = 0;
 
@@ -38,7 +38,7 @@ public class StudentDaoPrepare {
     public int updateStudent(StudentBean sbean , int rno) {
         String updateQuery = "update student set name = ? , std = ? , marks = ? where rno = " + rno;
 
-        Connection conn = DBConnection.getConnection();
+        Connection conn = DBConnection.getDBInstance();
         PreparedStatement pstmt = null;
         int rowsAffected = 0;
 
@@ -62,7 +62,7 @@ public class StudentDaoPrepare {
     public int deleteStudent(int rno) {
         String deleteQuery = "delete from student where rno = ?";
 
-        Connection conn = DBConnection.getConnection();
+        Connection conn = DBConnection.getDBInstance();
         PreparedStatement pstmt = null;
         int rowsAffected = 0;
 

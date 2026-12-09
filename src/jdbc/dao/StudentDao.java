@@ -20,7 +20,7 @@ public class StudentDao {
         String insertQuery = "INSERT INTO STUDENT(NAME,std,marks) values('"+sbean.getName()+"',"+sbean.getStd()+","+sbean.getMarks()+")";
 
         // 2. get connection object
-        Connection conn = DBConnection.getConnection();
+        Connection conn = DBConnection.getDBInstance();
 
         int rowsAffected = 0;
         // 3. validate connection object
@@ -48,7 +48,7 @@ public class StudentDao {
 
         String updateQuery = "update student set name = '"+sbean.getName()+"' , std = "+sbean.getStd()+" , marks = "+sbean.getMarks()+" where rno = " + rno;
 
-        Connection conn = DBConnection.getConnection();
+        Connection conn = DBConnection.getDBInstance();
 
         if (conn != null) {
             try {
@@ -72,7 +72,7 @@ public class StudentDao {
 
         String deleteQuery = "delete from student where rno = "+ id;
 
-        Connection conn = DBConnection.getConnection();
+        Connection conn = DBConnection.getDBInstance();
 
         if (conn != null) {
             try {
@@ -94,7 +94,7 @@ public class StudentDao {
 
         String selectQuery = "select * from student";
 
-        Connection conn = DBConnection.getConnection();
+        Connection conn = DBConnection.getDBInstance();
 
         ResultSet rs = null;
 
